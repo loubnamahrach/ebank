@@ -15,7 +15,7 @@ echo ">> Domaine public : https://$DOMAIN"
 # 1) Docker
 if ! command -v docker >/dev/null 2>&1; then
   curl -fsSL https://get.docker.com | sudo sh
-  sudo usermod -aG docker "$USER" || true
+  sudo usermod -aG docker "${USER:-ubuntu}" || true
 fi
 DOCKER="sudo docker"
 
