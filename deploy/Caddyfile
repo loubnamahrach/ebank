@@ -1,0 +1,18 @@
+{$DOMAIN} {
+	# Console d'administration Keycloak : jamais exposée sur Internet
+	@admin path /auth/admin /auth/admin/* /auth/realms/master /auth/realms/master/*
+	respond @admin 404
+
+	handle_path /auth/* {
+		reverse_proxy keycloak:8080
+	}
+	handle_path /gateway/* {
+		reverse_proxy gateway-service:9999 {
+			# Même domaine que le front : pas de CORS à appliquer
+			header_up -Origin
+		}
+	}
+	handle {
+		reverse_proxy angular-front:80
+	}
+}

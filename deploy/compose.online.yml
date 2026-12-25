@@ -1,0 +1,32 @@
+# Usage : docker compose -f docker-compose.yml -f deploy/compose.online.yml up --build -d
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN manquant dans .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [angular-front, gateway-service, keycloak]
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes: ["ollama-data:/root/.ollama"]
+  ebank-bot:
+    restart: unless-stopped
+    environment:
+      - SPRING_AI_OLLAMA_BASE_URL=http://ollama:11434
+  keycloak: {restart: unless-stopped}
+  kafka: {restart: unless-stopped}
+  discovery-service: {restart: unless-stopped}
+  customer-service: {restart: unless-stopped}
+  ebank-service: {restart: unless-stopped}
+  credit-service: {restart: unless-stopped}
+  notification-service: {restart: unless-stopped}
+  gateway-service: {restart: unless-stopped}
+  angular-front: {restart: unless-stopped}
+volumes:
+  caddy-data:
+  ollama-data:
