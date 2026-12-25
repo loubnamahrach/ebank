@@ -1,0 +1,34 @@
+# ------------------------------------------------------------------
+#  Variante PC + tunnel Cloudflare (gratuit, sans compte)
+#  À utiliser AVEC docker-compose.yml ET deploy/docker-compose.cloud.yml :
+#  docker compose -f docker-compose.yml -f deploy/docker-compose.cloud.yml -f deploy/docker-compose.tunnel.yml up -d --build
+#  DOMAIN = l'adresse xxx.trycloudflare.com (sans https://), voir deploy/start-tunnel.ps1
+# ------------------------------------------------------------------
+services:
+  caddy:
+    ports: !reset []
+    volumes: !override
+      - ./deploy/Caddyfile.tunnel:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+  # Sur un PC Windows, on réutilise Ollama installé sur la machine
+  ebank-bot:
+    environment:
+      SPRING_AI_OLLAMA_BASE_URL: http://host.docker.internal:11434
+    depends_on: !override
+      - discovery-service
+      - customer-service
+      - ebank-service
+      - credit-service
+
+  ollama:
+    profiles: ["server-only"]
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: ebank-tunnel
+    restart: unless-stopped
+    command: ["tunnel", "--no-autoupdate", "--url", "http://caddy:80"]
+    depends_on:
+      - caddy

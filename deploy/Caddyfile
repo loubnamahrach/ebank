@@ -1,0 +1,19 @@
+# Caddy obtient et renouvelle tout seul le certificat HTTPS (Let's Encrypt)
+{$DOMAIN} {
+	encode gzip
+
+	# Keycloak (servi sous /auth, chemin conservé)
+	handle /auth* {
+		reverse_proxy keycloak:8080
+	}
+
+	# API : /gateway/... -> gateway-service:9999/...
+	handle_path /gateway/* {
+		reverse_proxy gateway-service:9999
+	}
+
+	# Application Angular
+	handle {
+		reverse_proxy angular-front:80
+	}
+}

@@ -1,0 +1,12 @@
+{
+  "name": "eBankBot",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "hostRequirements": { "cpus": 4, "memory": "16gb" },
+  "forwardPorts": [8088],
+  "portsAttributes": {
+    "8088": { "label": "eBankBot (public)", "onAutoForward": "silent" }
+  }
+}

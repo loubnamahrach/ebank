@@ -1,0 +1,123 @@
+# ------------------------------------------------------------------
+#  Surcouche "cloud" : à utiliser AVEC docker-compose.yml
+#  docker compose -f docker-compose.yml -f deploy/docker-compose.cloud.yml up -d --build
+#
+#  - Un seul point d'entrée public : Caddy (HTTPS automatique, ports 80/443)
+#      https://DOMAINE/          -> angular-front
+#      https://DOMAINE/gateway/  -> gateway-service (même origine : pas de CORS)
+#      https://DOMAINE/auth/     -> Keycloak
+#  - Les autres ports ne sont plus publiés sur Internet
+#  - Ollama tourne dans un conteneur (modèle qwen2.5:1.5b)
+#  - Mémoire des JVM limitée pour tenir sur une VM de 12 Go
+# ------------------------------------------------------------------
+x-jvm: &jvm "-Xms128m -Xmx384m -XX:+UseSerialGC -Xss512k"
+
+services:
+  caddy:
+    image: caddy:2
+    container_name: ebank-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - angular-front
+      - gateway-service
+      - keycloak
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ebank-ollama
+    restart: unless-stopped
+    volumes:
+      - ollama-data:/root/.ollama
+
+  keycloak:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      KC_HOSTNAME: https://${DOMAIN}/auth
+      KC_HTTP_RELATIVE_PATH: /auth
+      KC_PROXY_HEADERS: xforwarded
+      KC_HTTP_ENABLED: "true"
+      JAVA_OPTS_KC_HEAP: "-Xms256m -Xmx768m"
+
+  kafka:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx512m"
+
+  kafka-ui:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      JAVA_TOOL_OPTIONS: *jvm
+
+  discovery-service:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      JAVA_TOOL_OPTIONS: *jvm
+
+  customer-service:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      JAVA_TOOL_OPTIONS: *jvm
+
+  ebank-service:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      JAVA_TOOL_OPTIONS: *jvm
+
+  credit-service:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      JAVA_TOOL_OPTIONS: *jvm
+      KEYCLOAK_ISSUER: https://${DOMAIN}/auth/realms/ebank
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/auth/realms/ebank/protocol/openid-connect/certs
+
+  notification-service:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      JAVA_TOOL_OPTIONS: *jvm
+      KEYCLOAK_ISSUER: https://${DOMAIN}/auth/realms/ebank
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/auth/realms/ebank/protocol/openid-connect/certs
+
+  ebank-bot:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      JAVA_TOOL_OPTIONS: *jvm
+      SPRING_AI_OLLAMA_BASE_URL: http://ollama:11434
+      KEYCLOAK_TOKEN_URI: http://keycloak:8080/auth/realms/ebank/protocol/openid-connect/token
+    depends_on:
+      - ollama
+
+  gateway-service:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      JAVA_TOOL_OPTIONS: *jvm
+
+  angular-front:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      PUBLIC_API_URL: https://${DOMAIN}/gateway
+      PUBLIC_KEYCLOAK_URL: https://${DOMAIN}/auth
+
+volumes:
+  caddy-data:
+  caddy-config:
+  ollama-data:

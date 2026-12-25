@@ -1,0 +1,20 @@
+# Variante "tunnel Cloudflare" : HTTPS géré par Cloudflare, Caddy écoute en HTTP
+{
+	auto_https off
+	servers {
+		# Faire confiance aux en-têtes X-Forwarded-* envoyés par cloudflared
+		trusted_proxies static private_ranges
+	}
+}
+:80 {
+	encode gzip
+	handle /auth* {
+		reverse_proxy keycloak:8080
+	}
+	handle_path /gateway/* {
+		reverse_proxy gateway-service:9999
+	}
+	handle {
+		reverse_proxy angular-front:80
+	}
+}

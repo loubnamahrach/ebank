@@ -1,0 +1,13 @@
+# ------------------------------------------------------------------
+#  Variante GitHub Codespaces (gratuit, ~30 h/mois sur 4 cœurs / 16 Go)
+#  Lancer avec : bash deploy/codespace.sh
+#  HTTPS fourni par Codespaces ; Caddy écoute en HTTP sur le port 8088
+# ------------------------------------------------------------------
+services:
+  caddy:
+    ports: !override
+      - "8088:80"
+    volumes: !override
+      - ./deploy/Caddyfile.tunnel:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
