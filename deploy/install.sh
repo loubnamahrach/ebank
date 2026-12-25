@@ -4,7 +4,7 @@
 #   Serveur Ubuntu    : sudo bash deploy/install.sh mon-domaine   (n'ouvrir que les ports 22, 80 et 443)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-test -f .env || { echo ".env manquant"; exit 1; }
+if [ ! -f .env ]; then cp .env.example .env; echo "Pas de .env : copie de .env.example (bot Telegram inactif sans TELEGRAM_TOKEN)"; fi
 if [ -n "${CODESPACE_NAME:-}" ]; then
   # GitHub fournit le HTTPS : Caddy reste en HTTP sur le port 80
   HOST="$CODESPACE_NAME-80.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"
@@ -35,6 +35,7 @@ cat "$R.tmp" > "$R"; rm "$R.tmp"; chmod 644 "$R"
 C="docker compose -f docker-compose.yml -f deploy/compose.online.yml"
 # Construction un service à la fois : évite de saturer la mémoire
 COMPOSE_PARALLEL_LIMIT=1 $C build
+[ -n "${CODESPACE_NAME:-}" ] && docker builder prune -af >/dev/null   # libère le disque du Codespace
 $C up -d
 $C exec -T ollama ollama pull qwen2.5:1.5b
 $C ps
