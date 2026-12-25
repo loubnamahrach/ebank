@@ -1,4 +1,4 @@
-package com.example.ebankbot;
+package me.aboulfalah.khadija.ebankbot;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
