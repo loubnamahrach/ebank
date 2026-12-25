@@ -1,0 +1,170 @@
+:host { display: block; }
+
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 2000; background: #fff; color: #000; padding: .5rem 1rem; border-radius: 999px; }
+.skip-link:focus { left: 8px; }
+
+.eb-shell { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ---------- Barre de navigation supérieure flottante ---------- */
+.eb-header { position: sticky; top: 0; z-index: 1030; padding: .9rem 1.5rem 0; }
+.eb-header-inner {
+  max-width: 1400px; margin: 0 auto; display: flex; align-items: center; gap: 1rem;
+  padding: .5rem .6rem .5rem 1rem; border-radius: 999px;
+  background: var(--eb-glass); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border: 1px solid var(--eb-border); box-shadow: var(--eb-shadow);
+}
+.eb-brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--eb-text); flex-shrink: 0; }
+.eb-logo { width: 42px; height: 42px; object-fit: contain; transition: transform .5s var(--eb-ease); }
+.eb-brand:hover .eb-logo { transform: rotate(-10deg) scale(1.08); }
+.eb-brand-name { display: block; font-family: var(--eb-font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: -.02em; line-height: 1.05; color: var(--eb-text); }
+.eb-brand-name b { font-weight: 700; color: var(--eb-cyan); }
+.eb-brand-tag { display: block; font-size: .58rem; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; color: var(--eb-muted); }
+
+.eb-nav { flex: 1; display: flex; align-items: center; justify-content: center; gap: .15rem; min-width: 0; overflow: hidden; }
+.eb-nav-title { display: none; }
+.eb-nav-sep { width: 1px; height: 22px; margin: 0 .35rem; background: var(--eb-border-strong); }
+.eb-nav-link {
+  position: relative; display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .8rem; border-radius: 999px;
+  color: var(--eb-text-2); text-decoration: none; font-weight: 500; font-size: .87rem; white-space: nowrap;
+  transition: background-color .2s, color .2s;
+}
+.eb-nav-link i { font-size: .95rem; color: var(--eb-muted); transition: color .2s; }
+.eb-nav-link:hover { background: var(--eb-surface-3); color: var(--eb-text); }
+.eb-nav-link.active { background: var(--eb-text); color: var(--eb-surface); }
+.eb-nav-link.active i { color: var(--eb-cyan); }
+.eb-nav-badge { min-width: 18px; height: 18px; padding: 0 5px; display: grid; place-items: center; border-radius: 999px; font-size: .68rem; font-weight: 700; color: #fff; background: var(--eb-mint); }
+
+.eb-actions { display: flex; align-items: center; gap: .3rem; flex-shrink: 0; }
+.eb-user { display: flex; align-items: center; gap: .55rem; margin-left: .3rem; padding: .25rem .3rem .25rem .3rem; border-radius: 999px; background: var(--eb-surface-2); border: 1px solid var(--eb-border); }
+.eb-user-meta { min-width: 0; max-width: 150px; }
+.eb-user-name { color: var(--eb-text); font-weight: 600; font-size: .82rem; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.eb-user-role { color: var(--eb-muted); font-size: .7rem; line-height: 1.1; }
+.eb-logout { width: 32px; height: 32px; color: var(--eb-muted); background: transparent; border: 0; }
+.eb-logout:hover { color: var(--status-critical); background: var(--eb-surface); }
+.eb-dot-badge { position: absolute; top: 4px; right: 4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; font-size: .62rem; font-weight: 700; display: grid; place-items: center; color: #fff; background: var(--status-critical); box-shadow: 0 0 0 2px var(--eb-surface); }
+.eb-burger { display: none; }
+.eb-telegram { color: #0284c7; }
+.eb-telegram:hover { color: #0284c7; background: #e0f2fe; }
+
+/* ---------- Contenu ---------- */
+.eb-content { flex: 1; width: 100%; max-width: 1400px; margin: 0 auto; padding: 1.4rem 1.5rem 2rem; outline: none; }
+.eb-crumbs { display: flex; align-items: center; gap: .4rem; margin: 0 0 1.2rem .4rem; font-size: .8rem; color: var(--eb-muted); }
+.eb-crumbs i { font-size: .65rem; opacity: .6; }
+.eb-crumbs strong { color: var(--eb-text-2); font-weight: 600; }
+.eb-page { animation: fadeUp .5s var(--eb-ease) backwards; }
+.eb-page ::ng-deep .container-fluid { padding: 0 !important; }
+
+.eb-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; padding: 1.2rem 1.5rem 1.8rem; font-size: .78rem; color: var(--eb-muted); }
+.eb-footer img { opacity: .9; }
+.eb-footer-sep { opacity: .5; }
+
+
+/* ---------- Centre de notifications & alertes ---------- */
+.eb-notif-backdrop {
+  position: fixed; inset: 0; z-index: 1080; background: rgba(5, 8, 20, .45); backdrop-filter: blur(2px);
+  animation: fadeIn .2s both;
+}
+.eb-notif-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 1090; width: min(430px, 96vw);
+  display: flex; flex-direction: column; background: var(--eb-surface);
+  border-left: 1px solid var(--eb-border); border-radius: 28px 0 0 28px; overflow: hidden; box-shadow: -16px 0 48px rgba(15, 26, 54, .18);
+  animation: slideLeft .25s var(--eb-ease) both;
+}
+@keyframes slideLeft { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { display: inline-block; animation: spin .8s linear infinite; }
+
+.eb-notif-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem;
+  padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--eb-border);
+}
+.eb-notif-toolbar {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .55rem;
+  padding: .75rem 1.2rem; border-bottom: 1px solid var(--eb-border); background: var(--eb-surface-2);
+}
+.eb-notif-filters { display: flex; flex-wrap: wrap; gap: .35rem; }
+.eb-notif-pill {
+  display: inline-flex; align-items: center; gap: .35rem; padding: .28rem .65rem; border-radius: 999px;
+  font-size: .75rem; font-weight: 600; border: 1px solid var(--eb-border-strong);
+  background: var(--eb-surface); color: var(--eb-text-2); cursor: pointer; transition: all .15s;
+}
+.eb-notif-pill.active { background: var(--eb-primary); border-color: var(--eb-primary); color: #fff; }
+.eb-notif-pill-count { opacity: .75; font-size: .7rem; }
+
+.eb-notif-body { flex: 1; overflow-y: auto; padding: .75rem; display: flex; flex-direction: column; gap: .5rem; }
+.eb-notif-item {
+  position: relative; display: flex; align-items: flex-start; gap: .75rem; padding: .85rem .9rem;
+  border-radius: 14px; border: 1px solid var(--eb-border); background: var(--eb-surface);
+  cursor: pointer; transition: background .15s, border-color .15s;
+}
+.eb-notif-item:hover { background: var(--eb-surface-2); border-color: var(--eb-border-strong); }
+.eb-notif-item.unread { background: var(--eb-primary-soft); border-color: rgba(30, 99, 255, .3); }
+.eb-notif-icon {
+  flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 1rem;
+}
+.eb-notif-icon.kind-success { background: rgba(16, 185, 129, .15); color: #10b981; }
+.eb-notif-icon.kind-error { background: rgba(225, 29, 72, .15); color: #e11d48; }
+.eb-notif-icon.kind-warning { background: rgba(245, 158, 11, .18); color: #d97706; }
+.eb-notif-icon.kind-info { background: rgba(6, 182, 216, .15); color: #06b6d8; }
+
+.eb-notif-content { flex: 1; min-width: 0; }
+.eb-notif-tag {
+  flex-shrink: 0; font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+  padding: .15rem .45rem; border-radius: 999px;
+}
+.eb-notif-tag.src-KAFKA { background: rgba(30, 99, 255, .14); color: #1e63ff; }
+.eb-notif-tag.src-CONSEILLER { background: rgba(245, 158, 11, .16); color: #b45309; }
+.eb-notif-tag.src-APP { background: rgba(100, 116, 139, .14); color: var(--eb-muted); }
+.eb-notif-time { font-size: .72rem; color: var(--eb-muted); }
+.eb-notif-dot {
+  position: absolute; top: 10px; right: 10px; width: 8px; height: 8px; border-radius: 50%; background: #1e63ff;
+}
+.eb-notif-empty { text-align: center; padding: 3rem 1.5rem; color: var(--eb-muted); }
+.eb-notif-foot {
+  display: flex; align-items: center; justify-content: space-between; padding: .85rem 1.2rem;
+  border-top: 1px solid var(--eb-border); background: var(--eb-surface-2);
+}
+
+/* ---------- Notifications éphémères ---------- */
+.eb-toasts { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 2000; display: flex; flex-direction: column; gap: .6rem; width: min(380px, calc(100vw - 2.5rem)); }
+.eb-toast {
+  display: flex; align-items: flex-start; gap: .75rem; padding: .9rem 1.1rem; border-radius: 20px; color: var(--eb-text);
+  background: var(--eb-surface); border: 1px solid var(--eb-border); box-shadow: var(--eb-shadow-lg); animation: toast-in .45s var(--eb-ease) both;
+}
+.eb-toast > i { font-size: 1.15rem; margin-top: 1px; }
+.eb-toast-success > i { color: var(--status-good); }
+.eb-toast-error > i { color: var(--status-critical); }
+.eb-toast-info > i { color: var(--eb-primary); }
+.eb-toast-warning > i { color: var(--status-warning); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(16px) scale(.96); } to { opacity: 1; transform: none; } }
+
+/* ---------- Écrans moyens : libellés plus courts ---------- */
+@media (max-width: 1599.98px) {
+  .eb-user-meta, .eb-brand-tag { display: none; }
+  .eb-nav-link { padding: .5rem .7rem; }
+}
+@media (max-width: 1239.98px) {
+  .eb-nav-link .eb-nav-label { display: none; }
+  .eb-nav-link { padding: .55rem; }
+  .eb-nav-link i { font-size: 1.05rem; }
+}
+
+/* ---------- Mobile : menu déroulant ---------- */
+@media (max-width: 767.98px) {
+  .eb-header { padding: .6rem .75rem 0; }
+  .eb-header-inner { flex-wrap: wrap; border-radius: 26px; }
+  .eb-burger { display: inline-grid; }
+  .eb-nav { display: none; order: 3; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: .2rem; padding: .5rem 0 .4rem; }
+  .menu-open .eb-nav { display: flex; animation: fadeIn .2s both; }
+  .eb-nav-sep { display: none; }
+  .eb-nav-title { display: block; font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--eb-muted); padding: .6rem .8rem .2rem; }
+  .eb-nav-link .eb-nav-label { display: inline; }
+  .eb-nav-link { padding: .65rem .8rem; justify-content: flex-start; }
+  .eb-actions { margin-left: auto; }
+  .eb-content { padding: 1rem .75rem 1.5rem; }
+}
+
+/* Très petits écrans : on garde l'icône du logo seule */
+@media (max-width: 479.98px) {
+  .eb-brand-text { display: none; }
+}

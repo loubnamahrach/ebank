@@ -1,0 +1,11 @@
+
+.bot-welcome { text-align: center; padding: 2.5rem 1rem 1.5rem; animation: fadeIn .35s ease both; }
+.bot-orb { width: 120px; height: 120px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 40%, var(--eb-surface), var(--eb-primary-soft) 70%); box-shadow: 0 0 0 10px var(--eb-surface-2), 0 0 0 11px var(--eb-border); animation: floaty 5s ease-in-out infinite; }
+.bot-orb img { width: 92px; height: 92px; object-fit: contain; }
+.bot-caps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .75rem; max-width: 760px; margin: 0 auto; text-align: left; }
+.bot-caps > div { display: flex; gap: .75rem; align-items: center; padding: .95rem 1rem; border-radius: 16px; background: var(--eb-surface); border: 1px solid var(--eb-border); box-shadow: var(--eb-shadow-sm); transition: transform .3s var(--eb-ease), box-shadow .3s; }
+.bot-caps > div:hover { transform: translateY(-3px); box-shadow: var(--eb-shadow); }
+.bot-caps i { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--eb-grad-soft); color: var(--eb-primary); font-size: 1.1rem; }
+.bot-caps strong { display: block; font-size: .92rem; }
+.bot-caps small { display: block; color: var(--eb-muted); font-size: .78rem; }

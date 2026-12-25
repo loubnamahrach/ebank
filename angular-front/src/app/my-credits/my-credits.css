@@ -1,0 +1,56 @@
+.hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.hero-stats > div { padding: 1rem 1.15rem; border-radius: 20px; background: var(--eb-surface); border: 1px solid var(--eb-border); box-shadow: var(--eb-shadow-sm); transition: transform .3s var(--eb-ease); }
+.hero-stats > div:hover { transform: translateY(-3px); }
+.hero-stats .wide { grid-column: span 2; }
+.hs-label { display: block; font-size: .8rem; font-weight: 500; color: var(--eb-muted); }
+.hs-value { display: block; font-family: var(--eb-font-display); font-size: 2rem; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--eb-text); }
+.hs-value small { font-size: .9rem; opacity: .8; }
+
+.credit-card { position: relative; background: var(--eb-surface); border: 1px solid var(--eb-border); border-radius: var(--eb-radius); box-shadow: var(--eb-shadow); padding: 1.15rem 1.3rem 1.15rem 1.5rem; overflow: hidden; transition: transform .35s var(--eb-ease), box-shadow .35s; }
+.credit-card:hover { transform: translateY(-3px); box-shadow: var(--eb-shadow-lg); }
+.credit-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+.status-border-EN_ATTENTE::before { background: var(--eb-grad-warning); }
+.status-border-ACCEPTEE::before { background: var(--eb-grad-success); }
+.status-border-REFUSEE::before { background: var(--eb-grad-danger); }
+.cc-top { display: flex; align-items: center; gap: .9rem; }
+.cc-icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 1.2rem; background: var(--eb-grad); color: #fff; box-shadow: var(--eb-glow); flex-shrink: 0; }
+.cc-icon.tg { background: linear-gradient(135deg, #0088cc, #3fe0f5); box-shadow: 0 10px 24px -8px rgba(0, 136, 204, .7); }
+.min-w-0 { min-width: 0; }
+.cc-body { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--eb-border-strong); }
+.cc-label { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--eb-muted); font-weight: 600; }
+.cc-value { font-family: var(--eb-font-display); font-size: 1.4rem; font-weight: 800; letter-spacing: -.02em; }
+.cc-value small { font-size: .8rem; color: var(--eb-muted); font-weight: 600; }
+.cc-timeline { margin-left: auto; display: flex; align-items: center; gap: .4rem; font-size: .78rem; font-weight: 600; color: var(--eb-muted); }
+.tl-step { display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .6rem; border-radius: 999px; background: var(--eb-surface-3); }
+.tl-step.done { color: var(--status-good); background: color-mix(in srgb, var(--status-good) 14%, transparent); }
+.tl-step.active { color: var(--status-warning); background: color-mix(in srgb, var(--status-warning) 16%, transparent); }
+.tl-step.refused { color: var(--status-critical); background: color-mix(in srgb, var(--status-critical) 14%, transparent); }
+[data-bs-theme="dark"] .tl-step.done { color: #8cc79a; }
+[data-bs-theme="dark"] .tl-step.active { color: #e3b55f; }
+[data-bs-theme="dark"] .tl-step.refused { color: #e48e99; }
+.tl-line { width: 18px; height: 2px; border-radius: 2px; background: var(--eb-border-strong); }
+.tl-line.done { background: var(--status-good); }
+.cc-reason { display: flex; align-items: flex-start; gap: .25rem; margin-top: 1rem; padding: .75rem .9rem; border-radius: 12px; background: var(--eb-surface-2); font-size: .88rem; color: var(--eb-text-2); }
+@media (max-width: 767.98px) { .cc-timeline { margin-left: 0; width: 100%; } }
+
+.tg-card { position: relative; overflow: hidden; isolation: isolate; padding: 1.5rem; border-radius: 26px; color: #fff; background: linear-gradient(135deg, #0284c7 0%, #1e63ff 60%, #06b6d8 100%); box-shadow: 0 20px 40px -20px rgba(2, 132, 199, .8); }
+.tg-card::after { content: ""; position: absolute; z-index: -1; width: 260px; height: 260px; right: -90px; top: -110px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .3), transparent 65%); }
+.tg-head { display: flex; align-items: center; gap: .8rem; margin-bottom: 1rem; }
+.tg-logo { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; font-size: 1.5rem; background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .25); animation: floaty 5s ease-in-out infinite; }
+.tg-steps { padding-left: 1.1rem; margin-bottom: 1rem; font-size: .88rem; display: grid; gap: .3rem; }
+.tg-card code { color: #fff; background: rgba(0, 0, 0, .18); padding: .1rem .4rem; border-radius: 6px; }
+.tg-commands { display: grid; grid-template-columns: auto 1fr; gap: .4rem .75rem; font-size: .85rem; align-items: center; }
+.tg-code { position: relative; width: 100%; text-align: left; padding: 1rem 1.1rem; border-radius: 16px; border: 1px dashed rgba(255, 255, 255, .6); background: rgba(255, 255, 255, .14); color: #fff; backdrop-filter: blur(8px); animation: scaleIn .4s var(--eb-ease) both; }
+.tg-code .font-monospace { font-size: 1.35rem; font-weight: 700; letter-spacing: .04em; }
+.tg-timer { position: absolute; right: 1rem; top: 1rem; font-size: .78rem; font-weight: 600; opacity: .85; }
+.tg-card .btn-light { --bs-btn-color: var(--eb-navy); font-weight: 700; }
+.tg-card .btn-outline-danger { --bs-btn-color: #fff; --bs-btn-border-color: rgba(255, 255, 255, .5); --bs-btn-hover-bg: #e0435b; --bs-btn-hover-border-color: #e0435b; box-shadow: none; }
+
+.notif-list { max-height: 520px; overflow-y: auto; }
+.notif { position: relative; display: flex; gap: .8rem; width: 100%; padding: 1rem 1.25rem; border: 0; border-bottom: 1px solid var(--eb-border); background: transparent; color: var(--eb-text); transition: background .2s; }
+.notif:hover { background: var(--eb-surface-2); }
+.notif.unread { background: var(--eb-primary-soft); }
+.notif-icon { width: 38px; height: 38px; flex-shrink: 0; border-radius: 12px; display: grid; place-items: center; background: var(--eb-surface-3); }
+.notif-icon.ok { background: color-mix(in srgb, var(--status-good) 16%, transparent); color: var(--status-good); }
+.notif-icon.ko { background: color-mix(in srgb, var(--status-critical) 14%, transparent); color: var(--status-critical); }
+.notif-dot { position: absolute; right: 1rem; top: 1.1rem; width: 9px; height: 9px; border-radius: 50%; background: var(--eb-primary); }

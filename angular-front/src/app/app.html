@@ -1,0 +1,220 @@
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<div class="eb-shell" [class.menu-open]="sidebarOpen()">
+  <!-- Barre de navigation supérieure flottante -->
+  <header class="eb-header">
+    <div class="eb-header-inner">
+      <a class="eb-brand" routerLink="/home" aria-label="eBankBot, accueil">
+        <img class="eb-logo" src="brand/logo-mark.png" alt="" width="42" height="42">
+        <span class="eb-brand-text">
+          <span class="eb-brand-name">eBank<b>Bot</b></span>
+          <span class="eb-brand-tag">AI Banking Assistant</span>
+        </span>
+      </a>
+
+      <nav class="eb-nav" aria-label="Navigation principale">
+        @for (section of sections(); track section.title || 'main'; let first = $first) {
+          @if (!first) { <span class="eb-nav-sep" aria-hidden="true"></span> }
+          <span class="eb-nav-title">{{ section.title || 'Banque' }}</span>
+          @for (item of section.items; track item.link) {
+            <a class="eb-nav-link" [routerLink]="item.link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: false }"
+               [attr.title]="item.label" [attr.aria-label]="item.label">
+              <i class="bi {{ item.icon }}" aria-hidden="true"></i>
+              <span class="eb-nav-label">{{ item.label }}</span>
+              @if (item.badge && item.badge() > 0) {
+                <span class="eb-nav-badge" [attr.aria-label]="item.badge() + ' notifications non lues'">{{ item.badge() }}</span>
+              }
+            </a>
+          }
+        }
+      </nav>
+
+      <div class="eb-actions">
+        <button type="button" class="btn btn-icon btn-ghost eb-telegram" (click)="telegramModalOpen.set(true)"
+                title="Ouvrir la messagerie eBankBot Telegram" aria-label="Ouvrir eBankBot sur Telegram">
+          <i class="bi bi-telegram"></i>
+        </button>
+        <button type="button" class="btn btn-icon btn-ghost position-relative"
+                (click)="notifCenter.toggleDrawer()"
+                [attr.aria-expanded]="notifCenter.drawerOpen()"
+                aria-label="Centre de notifications et alertes"
+                title="Centre de notifications et alertes">
+          <i class="bi bi-bell"></i>
+          @if (notifCenter.unreadCount() > 0) {
+            <span class="eb-dot-badge">{{ notifCenter.unreadCount() > 99 ? '99+' : notifCenter.unreadCount() }}</span>
+          }
+        </button>
+        <button type="button" class="btn btn-icon btn-ghost" (click)="theme.toggle()"
+                [attr.aria-label]="theme.theme() === 'dark' ? 'Activer le thème clair' : 'Activer le thème sombre'">
+          <i class="bi" [class.bi-sun]="theme.theme() === 'dark'" [class.bi-moon-stars]="theme.theme() === 'light'"></i>
+        </button>
+        <div class="eb-user">
+          <div class="avatar avatar-sm">{{ initials() }}</div>
+          <div class="eb-user-meta">
+            <div class="eb-user-name">{{ auth.fullName }}</div>
+            <div class="eb-user-role">
+              @if (auth.isAdvisor) { Conseiller } @else if (auth.isClient) { Client } @else { Utilisateur }
+            </div>
+          </div>
+          <button type="button" class="btn btn-icon eb-logout" (click)="auth.logout()" title="Se déconnecter" aria-label="Se déconnecter">
+            <i class="bi bi-box-arrow-right"></i>
+          </button>
+        </div>
+        <button type="button" class="btn btn-icon btn-ghost eb-burger" (click)="sidebarOpen.set(!sidebarOpen())"
+                [attr.aria-expanded]="sidebarOpen()" aria-label="Ouvrir le menu">
+          <i class="bi" [class.bi-list]="!sidebarOpen()" [class.bi-x-lg]="sidebarOpen()"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="eb-content" tabindex="-1">
+    <div class="eb-crumbs" aria-label="Fil d'Ariane">
+      <span>{{ pageSection() }}</span><i class="bi bi-chevron-right" aria-hidden="true"></i><strong>{{ pageTitle() }}</strong>
+    </div>
+    @for (k of [routeKey()]; track k) {
+      <div class="eb-page"><router-outlet /></div>
+    }
+  </main>
+
+  <footer class="eb-footer">
+    <img src="brand/logo-mark.png" alt="" width="22" height="22">
+    <span>eBankBot : micro-services, agent IA (MCP), Kafka et Keycloak</span>
+    <span class="eb-footer-sep" aria-hidden="true">·</span>
+    <span>Architectures distribuées, Pr. Mohamed Youssfi</span>
+  </footer>
+</div>
+
+<!-- Modale centrée eBankBot Telegram (synchronisée MCP) -->
+@if (telegramModalOpen()) {
+  <app-telegram-modal (closed)="telegramModalOpen.set(false)" />
+}
+
+<!-- Centre de notifications & alertes (tiroir latéral) -->
+@if (notifCenter.drawerOpen()) {
+  <div class="eb-notif-backdrop" (click)="notifCenter.closeDrawer()" aria-hidden="true"></div>
+  <aside class="eb-notif-drawer" role="dialog" aria-label="Centre de notifications et alertes">
+    <div class="eb-notif-head">
+      <div>
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-bell-fill text-primary"></i>
+          <h2 class="h6 fw-bold mb-0">Notifications &amp; Alertes</h2>
+          @if (notifCenter.unreadCount() > 0) {
+            <span class="badge bg-danger rounded-pill">{{ notifCenter.unreadCount() }}</span>
+          }
+        </div>
+        <div class="small text-muted">Décisions Kafka, opérations bancaires et alertes système</div>
+      </div>
+      <div class="d-flex align-items-center gap-1">
+        <button type="button" class="btn btn-icon btn-ghost btn-sm" (click)="notifCenter.sync()"
+                [disabled]="notifCenter.syncing()" title="Actualiser" aria-label="Actualiser">
+          <i class="bi bi-arrow-clockwise" [class.spin]="notifCenter.syncing()"></i>
+        </button>
+        <button type="button" class="btn btn-icon btn-ghost btn-sm" (click)="notifCenter.closeDrawer()"
+                title="Fermer" aria-label="Fermer">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="eb-notif-toolbar">
+      <div class="eb-notif-filters" role="tablist" aria-label="Filtrer les notifications">
+        @for (f of notifFilters; track f.key) {
+          <button type="button" role="tab"
+                  class="eb-notif-pill"
+                  [class.active]="notifCenter.filter() === f.key"
+                  [attr.aria-selected]="notifCenter.filter() === f.key"
+                  (click)="notifCenter.filter.set(f.key)">
+            {{ f.label }}
+            <span class="eb-notif-pill-count">{{ notifCenter.countFor(f.key) }}</span>
+          </button>
+        }
+      </div>
+      @if (notifCenter.unreadCount() > 0) {
+        <button type="button" class="btn btn-sm btn-link text-decoration-none px-1 py-0"
+                (click)="notifCenter.markAllRead()">
+          <i class="bi bi-check2-all me-1"></i>Tout marquer comme lu
+        </button>
+      }
+    </div>
+
+    <div class="eb-notif-body">
+      @for (n of notifCenter.filtered(); track n.id) {
+        <div class="eb-notif-item" [class.unread]="!n.read" (click)="openNotification(n)">
+          <span class="eb-notif-icon kind-{{ n.kind }}">
+            <i class="bi"
+               [class.bi-check-circle-fill]="n.kind === 'success'"
+               [class.bi-exclamation-octagon-fill]="n.kind === 'error'"
+               [class.bi-exclamation-triangle-fill]="n.kind === 'warning'"
+               [class.bi-info-circle-fill]="n.kind === 'info'"></i>
+          </span>
+          <div class="eb-notif-content">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <span class="fw-semibold small text-body">{{ n.title }}</span>
+              <span class="eb-notif-tag src-{{ n.source }}">
+                @if (n.source === 'KAFKA') { Kafka } @else if (n.source === 'CONSEILLER') { À traiter } @else { Alerte }
+              </span>
+            </div>
+            @if (n.message) {
+              <div class="small text-muted mt-1">{{ n.message }}</div>
+            }
+            <div class="d-flex align-items-center justify-content-between mt-2">
+              <span class="eb-notif-time">
+                <i class="bi bi-clock me-1"></i>{{ n.createdAt | date: 'd MMM, HH:mm' }}
+              </span>
+              <div class="d-flex align-items-center gap-1" (click)="$event.stopPropagation()">
+                @if (!n.read) {
+                  <button type="button" class="btn btn-sm btn-ghost py-0 px-1"
+                          (click)="notifCenter.markRead(n)" title="Marquer comme lu">
+                    <i class="bi bi-check2"></i>
+                  </button>
+                }
+                @if (n.source === 'APP') {
+                  <button type="button" class="btn btn-sm btn-ghost text-danger py-0 px-1"
+                          (click)="notifCenter.removeLocal(n)" title="Supprimer cette alerte">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+          @if (!n.read) {
+            <span class="eb-notif-dot" aria-label="Non lue"></span>
+          }
+        </div>
+      } @empty {
+        <div class="eb-notif-empty">
+          <i class="bi bi-bell-slash fs-2 mb-2 d-block opacity-50"></i>
+          <div class="fw-semibold">Aucune notification ici</div>
+          <div class="small text-muted">Toutes vos notifications Kafka, opérations et alertes apparaîtront ici.</div>
+        </div>
+      }
+    </div>
+
+    <div class="eb-notif-foot">
+      <span class="small text-muted">{{ notifCenter.all().length }} au total</span>
+      <button type="button" class="btn btn-sm btn-outline-secondary"
+              (click)="notifCenter.clearLocal()">
+        <i class="bi bi-trash3 me-1"></i>Vider alertes locales
+      </button>
+    </div>
+  </aside>
+}
+
+<!-- Toasts -->
+<div class="eb-toasts" aria-live="polite">
+  @for (t of toasts.toasts(); track t.id) {
+    <div class="eb-toast eb-toast-{{ t.kind }}" role="status">
+      <i class="bi"
+         [class.bi-check-circle-fill]="t.kind === 'success'"
+         [class.bi-x-octagon-fill]="t.kind === 'error'"
+         [class.bi-exclamation-triangle-fill]="t.kind === 'warning'"
+         [class.bi-info-circle-fill]="t.kind === 'info'"></i>
+      <div class="flex-grow-1">
+        <div class="fw-semibold">{{ t.title }}</div>
+        @if (t.message) { <div class="small opacity-75">{{ t.message }}</div> }
+      </div>
+      <button class="btn-close btn-sm" (click)="toasts.dismiss(t.id)" aria-label="Fermer"></button>
+    </div>
+  }
+</div>

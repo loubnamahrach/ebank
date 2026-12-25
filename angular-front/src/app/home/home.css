@@ -1,0 +1,15 @@
+.status-board { padding: 1.1rem 1.25rem; border-radius: 22px; background: var(--eb-surface); border: 1px solid var(--eb-border); box-shadow: var(--eb-shadow); }
+.svc { display: flex; align-items: center; gap: .65rem; padding: .55rem 0; border-top: 1px solid var(--eb-border); font-size: .9rem; color: var(--eb-text-2); }
+.svc-state { display: inline-flex; align-items: center; gap: .4rem; font-size: .76rem; font-weight: 600; padding: .22rem .65rem; border-radius: 999px; background: color-mix(in srgb, var(--status-critical) 10%, var(--eb-surface)); color: var(--status-critical); }
+.svc-state.up { background: var(--eb-mint-soft); color: var(--status-good); }
+.svc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--status-critical); }
+.svc-state.up .svc-dot { background: var(--status-good); animation: pulse-dot 2s infinite; }
+.rank { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: .5rem; border-radius: 8px; font-size: .72rem; font-weight: 700; background: var(--eb-surface-3); color: var(--eb-text-2); }
+tr:first-child .rank { background: var(--eb-grad); color: #fff; }
+.wealth { display: flex; align-items: center; gap: .85rem; margin-bottom: 1rem; }
+.wealth:last-child { margin-bottom: 0; }
+.quick { display: flex; align-items: center; gap: .85rem; padding: .85rem; border-radius: 18px; text-decoration: none; color: var(--eb-text); border: 1px solid var(--eb-border); background: var(--eb-surface-2); transition: all .3s var(--eb-ease); }
+.quick:hover { border-color: var(--eb-primary); background: var(--eb-primary-soft); color: var(--eb-text); transform: translateY(-2px); }
+.quick strong { display: block; font-size: .92rem; }
+.quick small { display: block; color: var(--eb-muted); font-size: .78rem; }
+.quick .kpi-icon { width: 40px; height: 40px; border-radius: 12px; font-size: 1.05rem; }
