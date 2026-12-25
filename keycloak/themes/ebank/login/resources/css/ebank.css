@@ -1,0 +1,125 @@
+/* =====================================================================
+   ebank-bot : page de connexion Keycloak, design « Clarity »
+   (hérite de keycloak.v2 / PatternFly 5, aligné sur l'application Angular)
+   Fond clair à maillage pastel. Sur grand écran, une seule grande carte
+   en deux parties : à gauche le logo et le message (img/login-hero.svg),
+   à droite le formulaire. Sur mobile : logo puis carte du formulaire.
+   ===================================================================== */
+:root {
+  --eb-text: #0f1a36;
+  --eb-muted: #737d99;
+  --eb-border: #e6ebf4;
+  --eb-primary: #1e63ff;
+  --keycloak-card-top-color: transparent;
+  --pf-v5-global--primary-color--100: #1e63ff;
+  --pf-v5-global--primary-color--200: #1552e0;
+  --pf-v5-global--link--Color: #1e63ff;
+  --pf-v5-global--link--Color--hover: #1552e0;
+  --pf-v5-global--FontFamily--text: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --pf-v5-global--FontFamily--heading: "Outfit", "Inter", system-ui, sans-serif;
+}
+
+/* ---------- Fond : maillage pastel aux couleurs du logo ---------- */
+.login-pf body, body#keycloak-bg {
+  min-height: 100vh;
+  background:
+    radial-gradient(700px 420px at 5% 0%, #dfe9ff, transparent 70%),
+    radial-gradient(640px 420px at 60% -10%, #d6f6fc, transparent 70%),
+    radial-gradient(620px 420px at 100% 100%, #dcf8ea, transparent 70%),
+    #f5f7fb !important;
+  background-attachment: fixed !important;
+}
+.pf-v5-c-login { background: transparent !important; }
+.pf-v5-c-login__container { grid-template-columns: minmax(0, 28rem) !important; }
+
+/* ---------- Logo ---------- */
+#kc-header { text-align: center; padding: 1.5rem 0 1rem; }
+#kc-header-wrapper {
+  font-size: 0 !important; color: transparent !important; display: block; margin: 0 auto;
+  width: 220px; height: 120px; background: url("../img/logo-full.png") center / contain no-repeat;
+}
+
+/* ---------- Carte du formulaire ---------- */
+.pf-v5-c-login__main {
+  border-radius: 28px !important; overflow: hidden; background: #fff !important;
+  border: 1px solid var(--eb-border);
+  box-shadow: 0 1px 2px rgba(15, 26, 54, .04), 0 30px 60px -30px rgba(15, 26, 54, .25) !important;
+  animation: eb-rise .6s cubic-bezier(.22, 1, .36, 1) both;
+}
+.pf-v5-c-login__main-header { border-top: 0 !important; padding-top: 2.2rem !important; }
+.pf-v5-c-login__main-header .pf-v5-c-title {
+  font-family: var(--pf-v5-global--FontFamily--heading) !important;
+  font-weight: 600 !important; letter-spacing: -.02em; color: var(--eb-text); font-size: 1.75rem !important;
+}
+.pf-v5-c-login__main-header::before {
+  content: "Bienvenue"; display: inline-block; grid-column: 1 / -1; justify-self: start; margin-bottom: .6rem;
+  padding: .2rem .7rem; border-radius: 999px; background: #eaf1ff; color: var(--eb-primary); font-size: .75rem; font-weight: 600;
+}
+.pf-v5-c-login__main-header::after {
+  content: "Connectez-vous pour accéder à vos comptes, à vos crédits et à l'assistant IA.";
+  display: block; grid-column: 1 / -1; margin-top: .35rem; color: var(--eb-muted); font-size: .92rem;
+}
+.pf-v5-c-form__label-text { font-weight: 600; color: #3a4566; }
+.pf-v5-c-form-control {
+  --pf-v5-c-form-control--before--BorderColor: #d5dcea;
+  --pf-v5-c-form-control--after--BorderColor: transparent;
+  border-radius: 14px !important; overflow: hidden; background: #fff;
+  transition: box-shadow .2s;
+}
+.pf-v5-c-form-control::before, .pf-v5-c-form-control::after { border-radius: 14px; }
+.pf-v5-c-form-control:focus-within { box-shadow: 0 0 0 4px rgba(30, 99, 255, .14); }
+.pf-v5-c-form-control:focus-within::before { border-color: var(--eb-primary); }
+.pf-v5-c-form-control > input { padding-top: .72rem !important; padding-bottom: .72rem !important; }
+.pf-v5-c-input-group { gap: .5rem; }
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control { border-radius: 14px; background: #fff; color: var(--eb-muted); }
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control::after { border-radius: 14px; border-color: #d5dcea; }
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control:hover { color: var(--eb-primary); }
+
+/* Bouton en pilule, comme dans l'application */
+.pf-v5-c-button.pf-m-primary {
+  border-radius: 999px !important; font-weight: 600 !important; padding: .85rem 1rem !important; border: none !important;
+  background: #1e63ff !important; box-shadow: 0 10px 24px -10px rgba(30, 99, 255, .7) !important;
+  transition: background-color .2s, transform .2s;
+}
+.pf-v5-c-button.pf-m-primary:hover { background: #1552e0 !important; transform: translateY(-1px); }
+.pf-v5-c-login__main-footer-band { background: #f7f9fd !important; border-top: 1px solid var(--eb-border); }
+.pf-v5-c-login__main-footer-band a { font-weight: 600; }
+.pf-v5-c-alert { border-radius: 16px; }
+
+/* ---------- Grand écran : une seule carte en deux parties ---------- */
+@media (min-width: 1024px) {
+  .pf-v5-c-login { display: grid !important; place-items: center; min-height: 100vh; padding: 2rem !important; }
+  .pf-v5-c-login__container {
+    width: min(1080px, 100%); max-width: none !important; padding: 0 !important;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) !important;
+    grid-template-areas: "header main" !important;
+    background: #fff; border: 1px solid var(--eb-border); border-radius: 36px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(15, 26, 54, .04), 0 40px 80px -40px rgba(15, 26, 54, .35);
+    animation: eb-rise .6s cubic-bezier(.22, 1, .36, 1) both;
+  }
+  /* Partie gauche : logo, message et atouts sur pastel */
+  #kc-header {
+    grid-area: header; align-self: stretch; margin: .6rem; padding: 0; border-radius: 30px; min-height: 600px;
+    background:
+      url("../img/logo-full.png") 40px 40px / 170px no-repeat,
+      url("../img/login-hero.svg") 48px calc(100% - 56px) / min(420px, 82%) no-repeat,
+      radial-gradient(420px 320px at 100% 0%, #d6f6fc, transparent 70%),
+      radial-gradient(420px 320px at 0% 100%, #dcf8ea, transparent 70%),
+      linear-gradient(160deg, #eaf1ff, #f2f7ff);
+    position: relative; overflow: hidden;
+  }
+  /* Grand logo en filigrane */
+  #kc-header::after {
+    content: ""; position: absolute; right: -70px; top: 60px; width: 340px; height: 340px;
+    background: url("../img/logo-mark.png") center / contain no-repeat; opacity: .14; transform: rotate(-12deg);
+  }
+  #kc-header-wrapper { display: none; }
+  .pf-v5-c-login__main {
+    grid-area: main; align-self: center; border: 0; border-radius: 0 !important; box-shadow: none !important; animation: none;
+    padding: 1rem 1.5rem;
+  }
+  .pf-v5-c-login__main-footer-band { background: transparent !important; border-top: 0; }
+}
+
+@keyframes eb-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
